@@ -1,6 +1,7 @@
-{% extends 'todos/base.html' %}
+{% extends 'todos/base.html' %} -->
 
 {% block title %} Todos {% endblock %}
+ 
 
 
 {% block content %}
@@ -8,7 +9,7 @@
 
         <ul>
             {% for todo in todos %}
-                <li><b>{{ todo.id }} - {{ todo.title }}</b> (Done: {{ todo.done }}) </li>
+                <li><b>{{ todo.id }} - {{ todo.title }}</b> (Done: {{ todo.done }}) (Owned by: {{ todo.owner.name }})</li>
 
             {% endfor %}
         </ul>

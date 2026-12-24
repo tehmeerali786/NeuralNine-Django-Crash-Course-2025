@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse, HttpResponseNotAllowed
 
 from .forms import PersonForm, TodoForm
-from .models import Todo
+from .models import Todo, Person
 
 # Create your views here.
 
@@ -68,9 +68,23 @@ def todos_view(request):
         form = TodoForm()
         todos = Todo.objects.all()
     
-        return render(request, 'todos/todos.html', {'form': form}, {'todos': todos})
+        return render(request, 'todos/todos.html', {'form': form, 'todos': todos})
 
 
-# 1:05:00
+def person_details(request, person_id):
+    person = Person.objects.filter(id=person_id).first()
+    
+    return render(request, 'todos/person_details.html', {'person': person})
+
+def delete_todo(request, todo_id):
+    todo = Todo.objects.filter(id=todo_id).first()
+    todo.delete()
+    
+    return HttpResponse('Successfully Deleted!')
+
+def toggle_todo_done(request, todo_id):
+    todo = Todo.objects.filter(done=False, )
+    # 1:15:41
+    
  
         

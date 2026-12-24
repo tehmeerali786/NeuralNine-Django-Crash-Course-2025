@@ -11,10 +11,10 @@ class TodoForm(forms.ModelForm):
     
     class Meta:
         model = Todo 
-        fields = ['title', 'description', 'done', 'deadline', 'priority' ] 
+        fields = ['title', 'description', 'done', 'deadline', 'priority']
         
         widgets = {
-            'deadline' : forms.DateInput(attrs={'type', 'date'}),
+            'deadline' : forms.DateInput(attrs={'type': 'date'}),
         }
         
         
