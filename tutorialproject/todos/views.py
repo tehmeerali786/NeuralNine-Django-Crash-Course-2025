@@ -61,12 +61,16 @@ def todos_view(request):
         form = TodoForm(request.POST)
         if form.is_valid():
             todo = form.save()
-        pass 
+            return HttpResponse('Todo Successfully Created')
+        
+    else:
+        
+        form = TodoForm()
+        todos = Todo.objects.all()
     
-        return
-    
-    todos = Todo.objects.all()
-    
-    return render(request, 'todos/todos.html', {'todos': todos})
+        return render(request, 'todos/todos.html', {'form': form}, {'todos': todos})
+
+
+# 1:05:00
  
         

@@ -14,5 +14,6 @@ urlpatterns = [
     path('submitexample', views.submit_example, name='submit_example'),
     path('submitdjango', views.submit_django_form, name='submit_django'),
     path('templating', views.template_view, name='template_view'),
+    path('todos', views.todos_view, name='todos'),
     
 ]
