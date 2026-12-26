@@ -9,17 +9,17 @@ class Person(models.Model):
     def __str__(self):
         return f"{self.id} - {self.name}"
 
-class ImportanceChoices(models.TextChoices):
-    LOW = 'Low'
-    MEDIUM =  'Medium'
-    HIGH =  'High'
+class ImportanceChoices(models.IntegerChoices):
+    LOW = 1, 'Low'
+    MEDIUM = 2,  'Medium'
+    HIGH = 3, 'High'
 
 class Todo(models.Model):
     title = models.CharField(max_length=100)
     description = models.CharField(max_length=500)
     done = models.BooleanField(default=False)
     deadline = models.DateField(null=True, blank=True)
-    priority = models.CharField(choices=ImportanceChoices.choices, null=True, blank=True)
+    priority = models.IntegerField(choices=ImportanceChoices.choices, null=True, blank=True)
     
     owner = models.ForeignKey(Person, on_delete=models.CASCADE, related_name='todos', blank=True, null=True)
     

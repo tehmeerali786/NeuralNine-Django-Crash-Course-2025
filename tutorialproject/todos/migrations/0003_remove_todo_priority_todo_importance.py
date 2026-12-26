@@ -2,14 +2,14 @@
 
 from django.db import migrations, models
 
-def transfer_priority_to_importance(apps, schema_editor):
-    Todo = apps.get_model('todos', 'Todo')
+# def transfer_priority_to_importance(apps, schema_editor):
+#     Todo = apps.get_model('todos', 'Todo')
     
-    for todo in Todo.objects.all():
-        if hasattr(todo, 'priority') and todo.priority is not None:
-            mapping = {1: 'Low', 2: 'Medium', 3: 'High'}
-            todo.importance = mapping[todo.priority]
-            todo.save()
+#     for todo in Todo.objects.all():
+#         if hasattr(todo, 'priority') and todo.priority is not None:
+#             mapping = {1: 'Low', 2: 'Medium', 3: 'High'}
+#             todo.importance = mapping[todo.priority]
+#             todo.save()
 
 class Migration(migrations.Migration):
 
@@ -25,7 +25,7 @@ class Migration(migrations.Migration):
                     field=models.CharField(blank=True, choices=[('Low', 'Low'), ('Medium', 'Medium'), ('High', 'High')], null=True),
                 ),
         
-        migrations.RunPython(transfer_priority_to_importance, reverse_code=migrations.RunPython.noop),
+        # migrations.RunPython(transfer_priority_to_importance, reverse_code=migrations.RunPython.noop),
         
         
         migrations.RemoveField(
