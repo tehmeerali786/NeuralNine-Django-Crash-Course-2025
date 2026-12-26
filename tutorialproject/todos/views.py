@@ -83,8 +83,12 @@ def delete_todo(request, todo_id):
     return HttpResponse('Successfully Deleted!')
 
 def toggle_todo_done(request, todo_id):
-    todo = Todo.objects.filter(done=False, )
-    # 1:15:41
+    todo = Todo.objects.filter(id=todo_id).first()
+    todo.done = not todo.done
+    todo.save()
+    
+    return HttpResponse('Successfully Updated!')
+    # 1:16:00
     
  
         
